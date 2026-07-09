@@ -1,0 +1,30 @@
+name: ModSpec
+version: 1.0
+main: nl.jdries.modspec.ModSpecPlugin
+api-version: "26.1.2"
+description: Spectator mode helper for low-level moderators
+commands:
+  spec:
+    description: Enter spectator mode and store a return point
+    usage: /spec
+    permission: modspec.spec
+  norm:
+    description: Return to the stored location and go back to survival
+    usage: /norm
+    permission: modspec.norm
+permissions:
+  modspec.spec:
+    description: Allows a moderator to enter spectator mode with /spec
+    default: op
+  modspec.norm:
+    description: Allows a moderator to return from spectator mode with /norm
+    default: op
+  modspec.use:
+    description: Grants both /spec and /norm
+    default: op
+    children:
+      modspec.spec: true
+      modspec.norm: true
+  modspec.bypass:
+    description: Bypass the spec-mode teleport restriction (admins)
+    default: op
